@@ -1,10 +1,10 @@
 # InventoryEngine Library (`ttpryg/inventory-engine`)
 
-`ttpryg/inventory-engine` is a framework-agnostic standalone PHP 8.1+ library for Inventory Location management (Warehouses, Stores, Consignment, etc.), Polymorphic Stock Scoping, Stock Reservations (holding stock during checkout), Stock Movements, Stock Transfers, and Low Stock Alerts.
+`ttpryg/inventory-engine` is a framework-agnostic standalone PHP 8.2+ library for Inventory Location management (Warehouses, Stores, Consignment, etc.), Polymorphic Stock Scoping, Stock Reservations (holding stock during checkout), Stock Movements, Stock Transfers, and Low Stock Alerts.
 
 ## 🌟 Key Features
 
-- **Framework Agnostic**: Works out of the box with any PHP 8.1+ application or framework (Vanilla PHP, Slim 4, Laravel, Symfony, CodeIgniter).
+- **Framework Agnostic**: Works out of the box with any PHP 8.2+ application or framework (Vanilla PHP, Slim 4, Laravel, Symfony, CodeIgniter).
 - **Polymorphic Location Scoping**: Scoping stock levels flexibly via `location_type` (`warehouse`, `store`, `consignment`, etc.) and `location_id` without coupling to fixed database schemas.
 - **Stock Reservation (Hold Stock)**: Reserve stock during checkout (`reserveStock`) for N minutes. Combined with database transactions and row locking (`SELECT ... FOR UPDATE`), this prevents overselling across concurrent checkout sessions — see **Concurrency & Transactions** below.
 - **Commit / Release / Expire Pipeline**:
