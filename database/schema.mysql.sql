@@ -3,7 +3,7 @@
 -- MySQL does not support "CREATE INDEX IF NOT EXISTS", but "CREATE TABLE
 -- IF NOT EXISTS" skips the inline indexes when the table already exists.
 CREATE TABLE IF NOT EXISTS inventory_locations (
-    id VARCHAR(36) PRIMARY KEY,
+    id VARCHAR(30) PRIMARY KEY,
     location_type VARCHAR(50) NOT NULL, -- warehouse, store, consignment, supplier
     location_id VARCHAR(100) NOT NULL,
     name VARCHAR(150) NOT NULL,
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS inventory_locations (
 );
 
 CREATE TABLE IF NOT EXISTS inventory_stocks (
-    id VARCHAR(36) PRIMARY KEY,
+    id VARCHAR(30) PRIMARY KEY,
     location_type VARCHAR(50) NOT NULL,
     location_id VARCHAR(100) NOT NULL,
     product_id VARCHAR(36) NOT NULL,
@@ -31,8 +31,8 @@ CREATE TABLE IF NOT EXISTS inventory_stocks (
 );
 
 CREATE TABLE IF NOT EXISTS stock_reservations (
-    id VARCHAR(36) PRIMARY KEY,
-    inventory_stock_id VARCHAR(36) NOT NULL,
+    id VARCHAR(30) PRIMARY KEY,
+    inventory_stock_id VARCHAR(30) NOT NULL,
     reference_type VARCHAR(50) NOT NULL, -- cart, order
     reference_id VARCHAR(36) NOT NULL,
     quantity INT NOT NULL,
@@ -46,8 +46,8 @@ CREATE TABLE IF NOT EXISTS stock_reservations (
 );
 
 CREATE TABLE IF NOT EXISTS stock_movements (
-    id VARCHAR(36) PRIMARY KEY,
-    inventory_stock_id VARCHAR(36) NOT NULL,
+    id VARCHAR(30) PRIMARY KEY,
+    inventory_stock_id VARCHAR(30) NOT NULL,
     location_type VARCHAR(50) NOT NULL,
     location_id VARCHAR(100) NOT NULL,
     type VARCHAR(30) NOT NULL, -- in, out, reserve, commit, release, transfer, adjustment

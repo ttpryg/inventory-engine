@@ -8,6 +8,8 @@ use DateTimeImmutable;
 
 class InventoryLocation
 {
+    public const DEFAULT_ID_PREFIX = 'loc_';
+
     public function __construct(
         public readonly string $id,
         public string $locationType,
