@@ -9,6 +9,8 @@ use Ttpryg\InventoryEngine\Enums\ReservationStatus;
 
 class StockReservation
 {
+    public const DEFAULT_ID_PREFIX = 'res_';
+
     public function __construct(
         public readonly string $id,
         public readonly string $inventoryStockId,

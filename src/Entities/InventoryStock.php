@@ -10,6 +10,8 @@ use Ttpryg\InventoryEngine\Exceptions\InvalidQuantityException;
 
 class InventoryStock
 {
+    public const DEFAULT_ID_PREFIX = 'stk_';
+
     public function __construct(
         public readonly string $id,
         public readonly string $locationType,

@@ -9,6 +9,8 @@ use Ttpryg\InventoryEngine\Enums\MovementType;
 
 class StockMovement
 {
+    public const DEFAULT_ID_PREFIX = 'mov_';
+
     public function __construct(
         public readonly string $id,
         public readonly string $inventoryStockId,
