@@ -125,7 +125,7 @@ final class PdoRow
     {
         $value = self::dateTime($row, $key);
 
-        if (! $value instanceof \DateTimeImmutable) {
+        if (! $value instanceof DateTimeImmutable) {
             throw new UnexpectedValueException("Column '{$key}' does not contain a datetime value.");
         }
 
