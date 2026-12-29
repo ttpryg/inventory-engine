@@ -1,6 +1,6 @@
 {
     "name": "ttpryg/inventory-engine",
-    "description": "Framework-agnostic PHP 8.1+ Multi-Warehouse, Stock Reservation, and Inventory Movement Engine",
+    "description": "Framework-agnostic PHP 8.2+ Multi-Warehouse, Stock Reservation, and Inventory Movement Engine",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": ">=8.1",
+        "php": ">=8.2",
         "ext-pdo": "*",
         "ttpryg/event-dispatcher": "^1.0"
     },
