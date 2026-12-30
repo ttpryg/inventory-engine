@@ -65,7 +65,7 @@ class MemoryStockReservationRepository implements StockReservationRepositoryInte
                     return false;
                 }
 
-                return ! ($referenceId !== null && $r->referenceId !== $referenceId);
+                return $referenceId === null || $r->referenceId === $referenceId;
             }
         ));
 
