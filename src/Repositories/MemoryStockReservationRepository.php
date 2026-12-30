@@ -48,4 +48,27 @@ class MemoryStockReservationRepository implements StockReservationRepositoryInte
 
         return $result;
     }
+
+    /**
+     * @return list<StockReservation>
+     */
+    public function findAll(?string $status = null, ?string $referenceType = null, ?string $referenceId = null, int $limit = 50, int $offset = 0): array
+    {
+        $filtered = array_values(array_filter(
+            $this->reservations,
+            function (StockReservation $r) use ($status, $referenceType, $referenceId): bool {
+                if ($status !== null && $r->status->value !== $status) {
+                    return false;
+                }
+
+                if ($referenceType !== null && $r->referenceType !== $referenceType) {
+                    return false;
+                }
+
+                return $referenceId === null || $r->referenceId === $referenceId;
+            }
+        ));
+
+        return array_slice($filtered, $offset, $limit);
+    }
 }

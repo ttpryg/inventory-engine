@@ -25,6 +25,7 @@ use Ttpryg\InventoryEngine\Events\StockExpiredEvent;
 use Ttpryg\InventoryEngine\Events\StockReleasedEvent;
 use Ttpryg\InventoryEngine\Events\StockReservedEvent;
 use Ttpryg\InventoryEngine\Exceptions\InsufficientStockException;
+use Ttpryg\InventoryEngine\Exceptions\InvalidInventoryArgumentException;
 use Ttpryg\InventoryEngine\Exceptions\InvalidQuantityException;
 use Ttpryg\InventoryEngine\Exceptions\ReservationExpiredException;
 use Ttpryg\InventoryEngine\Exceptions\ReservationNotActiveException;
@@ -84,6 +85,71 @@ class InventoryService
     public function listStocks(?string $locationType = null, ?string $locationId = null, ?string $productId = null, int $limit = 50, int $offset = 0): array
     {
         return $this->stockRepo->findAll($locationType, $locationId, $productId, $limit, $offset);
+    }
+
+    /**
+     * @return list<StockReservation>
+     */
+    public function listReservations(?string $status = null, ?string $referenceType = null, ?string $referenceId = null, int $limit = 50, int $offset = 0): array
+    {
+        return $this->reservationRepo->findAll($status, $referenceType, $referenceId, $limit, $offset);
+    }
+
+    public function updateLocation(
+        string $id,
+        ?string $name = null,
+        ?string $code = null,
+        ?string $address = null,
+        ?bool $isActive = null
+    ): InventoryLocation {
+        $location = $this->locationRepo->findById($id);
+        if (! $location instanceof InventoryLocation) {
+            throw new InvalidInventoryArgumentException("Inventory location {$id} not found");
+        }
+
+        if ($name !== null) {
+            $location->name = $name;
+        }
+        if ($code !== null) {
+            $location->code = $code;
+        }
+        if ($address !== null) {
+            $location->address = $address;
+        }
+        if ($isActive !== null) {
+            $location->isActive = $isActive;
+        }
+
+        $location->updatedAt = new DateTimeImmutable;
+        $this->locationRepo->save($location);
+
+        return $location;
+    }
+
+    public function updateStockMetadata(string $stockId, ?int $minStockAlert = null, ?string $sku = null): InventoryStock
+    {
+        return $this->transactional(function () use ($stockId, $minStockAlert, $sku): InventoryStock {
+            $stock = $this->stockRepo->findByIdForUpdate($stockId);
+            if (! $stock instanceof InventoryStock) {
+                throw new StockNotFoundException("Inventory stock record {$stockId} not found");
+            }
+
+            if ($minStockAlert !== null) {
+                if ($minStockAlert < 0) {
+                    throw new InvalidQuantityException("Minimum stock alert cannot be negative (got {$minStockAlert})");
+                }
+                $stock->minStockAlert = $minStockAlert;
+            }
+
+            if ($sku !== null) {
+                $stock->sku = $sku;
+            }
+
+            $stock->updatedAt = new DateTimeImmutable;
+            $this->stockRepo->save($stock);
+
+            return $stock;
+        });
     }
 
     public function initializeStock(

@@ -21,4 +21,9 @@ interface StockReservationRepositoryInterface
      * @return list<StockReservation>
      */
     public function findExpiredActiveReservations(): array;
+
+    /**
+     * @return list<StockReservation>
+     */
+    public function findAll(?string $status = null, ?string $referenceType = null, ?string $referenceId = null, int $limit = 50, int $offset = 0): array;
 }
