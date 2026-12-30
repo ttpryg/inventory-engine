@@ -16,5 +16,10 @@ interface InventoryLocationRepositoryInterface
 
     public function findByCode(string $code): ?InventoryLocation;
 
+    /**
+     * @return list<InventoryLocation>
+     */
+    public function findAll(?string $locationType = null, ?bool $isActive = null, int $limit = 50, int $offset = 0): array;
+
     public function delete(string $id): bool;
 }
