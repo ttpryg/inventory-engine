@@ -148,6 +148,51 @@ class PdoInventoryStockRepository implements InventoryStockRepositoryInterface
         return $result;
     }
 
+    /**
+     * @return list<InventoryStock>
+     */
+    public function findAll(?string $locationType = null, ?string $locationId = null, ?string $productId = null, int $limit = 50, int $offset = 0): array
+    {
+        $conditions = [];
+        $params = [];
+
+        if ($locationType !== null) {
+            $conditions[] = 'location_type = :location_type';
+            $params['location_type'] = $locationType;
+        }
+
+        if ($locationId !== null) {
+            $conditions[] = 'location_id = :location_id';
+            $params['location_id'] = $locationId;
+        }
+
+        if ($productId !== null) {
+            $conditions[] = 'product_id = :product_id';
+            $params['product_id'] = $productId;
+        }
+
+        $sql = 'SELECT * FROM inventory_stocks';
+        if ($conditions !== []) {
+            $sql .= ' WHERE '.implode(' AND ', $conditions);
+        }
+        $sql .= ' ORDER BY created_at DESC LIMIT :limit OFFSET :offset';
+
+        $stmt = $this->pdo->prepare($sql);
+        foreach ($params as $key => $value) {
+            $stmt->bindValue($key, $value);
+        }
+        $stmt->bindValue('limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue('offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $results = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $results[] = $this->mapToEntity($row);
+        }
+
+        return $results;
+    }
+
     private function driverName(): string
     {
         $driver = $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME);

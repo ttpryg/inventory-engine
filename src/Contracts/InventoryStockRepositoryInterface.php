@@ -27,4 +27,9 @@ interface InventoryStockRepositoryInterface
      * @return list<InventoryStock>
      */
     public function findLowStockItems(?string $locationType = null, ?string $locationId = null): array;
+
+    /**
+     * @return list<InventoryStock>
+     */
+    public function findAll(?string $locationType = null, ?string $locationId = null, ?string $productId = null, int $limit = 50, int $offset = 0): array;
 }

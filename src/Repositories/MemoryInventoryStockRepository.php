@@ -72,4 +72,27 @@ class MemoryInventoryStockRepository implements InventoryStockRepositoryInterfac
 
         return $result;
     }
+
+    /**
+     * @return list<InventoryStock>
+     */
+    public function findAll(?string $locationType = null, ?string $locationId = null, ?string $productId = null, int $limit = 50, int $offset = 0): array
+    {
+        $filtered = array_values(array_filter(
+            $this->stocks,
+            function (InventoryStock $stock) use ($locationType, $locationId, $productId): bool {
+                if ($locationType !== null && $stock->locationType !== $locationType) {
+                    return false;
+                }
+
+                if ($locationId !== null && $stock->locationId !== $locationId) {
+                    return false;
+                }
+
+                return ! ($productId !== null && $stock->productId !== $productId);
+            }
+        ));
+
+        return array_slice($filtered, $offset, $limit);
+    }
 }
