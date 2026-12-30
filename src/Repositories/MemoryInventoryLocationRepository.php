@@ -44,6 +44,25 @@ class MemoryInventoryLocationRepository implements InventoryLocationRepositoryIn
         return null;
     }
 
+    /**
+     * @return list<InventoryLocation>
+     */
+    public function findAll(?string $locationType = null, ?bool $isActive = null, int $limit = 50, int $offset = 0): array
+    {
+        $filtered = array_values(array_filter(
+            $this->locations,
+            function (InventoryLocation $loc) use ($locationType, $isActive): bool {
+                if ($locationType !== null && $loc->locationType !== $locationType) {
+                    return false;
+                }
+
+                return $isActive === null || $loc->isActive === $isActive;
+            }
+        ));
+
+        return array_slice($filtered, $offset, $limit);
+    }
+
     public function delete(string $id): bool
     {
         if (isset($this->locations[$id])) {

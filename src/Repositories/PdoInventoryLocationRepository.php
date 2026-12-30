@@ -69,6 +69,46 @@ class PdoInventoryLocationRepository implements InventoryLocationRepositoryInter
         return $row ? $this->mapToEntity($row) : null;
     }
 
+    /**
+     * @return list<InventoryLocation>
+     */
+    public function findAll(?string $locationType = null, ?bool $isActive = null, int $limit = 50, int $offset = 0): array
+    {
+        $conditions = [];
+        $params = [];
+
+        if ($locationType !== null) {
+            $conditions[] = 'location_type = :location_type';
+            $params['location_type'] = $locationType;
+        }
+
+        if ($isActive !== null) {
+            $conditions[] = 'is_active = :is_active';
+            $params['is_active'] = $isActive ? 1 : 0;
+        }
+
+        $sql = 'SELECT * FROM inventory_locations';
+        if ($conditions !== []) {
+            $sql .= ' WHERE '.implode(' AND ', $conditions);
+        }
+        $sql .= ' ORDER BY created_at DESC LIMIT :limit OFFSET :offset';
+
+        $stmt = $this->pdo->prepare($sql);
+        foreach ($params as $key => $value) {
+            $stmt->bindValue($key, $value);
+        }
+        $stmt->bindValue('limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue('offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $results = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $results[] = $this->mapToEntity($row);
+        }
+
+        return $results;
+    }
+
     public function delete(string $id): bool
     {
         $stmt = $this->pdo->prepare('DELETE FROM inventory_locations WHERE id = :id');

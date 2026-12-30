@@ -70,6 +70,14 @@ class InventoryService
         return $location;
     }
 
+    /**
+     * @return list<InventoryLocation>
+     */
+    public function listLocations(?string $locationType = null, ?bool $isActive = null, int $limit = 50, int $offset = 0): array
+    {
+        return $this->locationRepo->findAll($locationType, $isActive, $limit, $offset);
+    }
+
     public function initializeStock(
         string $id,
         string $locationType,
