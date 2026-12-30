@@ -89,7 +89,7 @@ class MemoryInventoryStockRepository implements InventoryStockRepositoryInterfac
                     return false;
                 }
 
-                return ! ($productId !== null && $stock->productId !== $productId);
+                return $productId === null || $stock->productId === $productId;
             }
         ));
 
