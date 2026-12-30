@@ -56,7 +56,7 @@ class MemoryInventoryLocationRepository implements InventoryLocationRepositoryIn
                     return false;
                 }
 
-                return ! ($isActive !== null && $loc->isActive !== $isActive);
+                return $isActive === null || $loc->isActive === $isActive;
             }
         ));
 
